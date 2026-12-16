@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Рецепты мира · Что приготовить?{% endblock %}
+{% block content %}
+<section class="hero mb-4">
+    <span class="flake flake-1">❄</span>
+    <span class="flake flake-2">❅</span>
+    <h1>Рецепты мира</h1>
+    <p class="lead text-muted mb-0">
+        Блюда разных кухонь из открытого API TheMealDB: состав и способ
+        приготовления приходят прямо на сайт.
+    </p>
+</section>
+
+<form method="get" action="/world" class="card filter-card p-3 p-md-4 mb-4">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-5">
+            <label class="form-label fw-semibold">Основной продукт</label>
+            <select class="form-select" name="ingredient">
+                <option value="">— выберите продукт —</option>
+                {% for value, label in products %}
+                <option value="{{ value }}"
+                        {% if ingredient == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-7 d-flex flex-wrap gap-2">
+            <button class="btn btn-berry">Найти блюда</button>
+            <a href="/world/random" class="btn btn-outline-pine">🎲 Случайное блюдо</a>
+        </div>
+    </div>
+</form>
+
+{% if featured %}
+<div class="card recipe-card p-3 p-md-4 mb-4">
+    <div class="card-body">
+        <h2 class="h4 card-title">
+            <a href="/world/meal/{{ featured.meal_id }}"
+               class="recipe-link">{{ featured.name }}</a>
+        </h2>
+        <div class="d-flex flex-wrap gap-1 mb-2">
+            {% if featured.category %}
+            <span class="badge badge-cat">{{ featured.category }}</span>
+            {% endif %}
+            {% if featured.area %}
+            <span class="badge badge-equip">Кухня: {{ featured.area }}</span>
+            {% endif %}
+            <span class="badge badge-match">Из внешнего API</span>
+        </div>
+        {% if featured.ingredients %}
+        <p class="small text-muted mb-2">
+            {{ featured.ingredients[:6]|join(', ') }}
+            {% if featured.ingredients|length > 6 %}
+            и ещё {{ featured.ingredients|length - 6 }}
+            {% endif %}
+        </p>
+        {% endif %}
+        <p class="small text-muted">{{ featured.instructions|truncate(300) }}</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="/world/meal/{{ featured.meal_id }}"
+               class="btn btn-sm btn-berry">Открыть рецепт</a>
+            <a href="/world/random"
+               class="btn btn-sm btn-outline-pine">Ещё случайное</a>
+        </div>
+    </div>
+</div>
+{% elif meals %}
+<div class="d-flex align-items-baseline gap-2 mb-3">
+    <h2 class="h4 mb-0">Найдено блюд: {{ meals|length }}</h2>
+    <span class="text-muted small">· нажмите на карточку, чтобы открыть рецепт</span>
+</div>
+<div class="row g-3">
+    {% for meal in meals %}
+    <div class="col-6 col-md-4 col-lg-3">
+        <div class="card recipe-card h-100">
+            <div class="card-body d-flex flex-column">
+                <h3 class="h6 card-title">
+                    <a href="/world/meal/{{ meal.meal_id }}"
+                       class="recipe-link">{{ meal.name }}</a>
+                </h3>
+                {% if meal.category or meal.area %}
+                <div class="d-flex flex-wrap gap-1 mb-2">
+                    {% if meal.category %}
+                    <span class="badge badge-cat">{{ meal.category }}</span>
+                    {% endif %}
+                    {% if meal.area %}
+                    <span class="badge badge-equip">{{ meal.area }}</span>
+                    {% endif %}
+                </div>
+                {% endif %}
+                <a href="/world/meal/{{ meal.meal_id }}"
+                   class="small link-pine mt-auto">Открыть рецепт →</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% elif failed %}
+<div class="alert alert-warning">
+    Ничего не найдено или сервис временно недоступен.
+    Попробуйте другой продукт или зайдите позже.
+</div>
+{% else %}
+<div class="alert alert-ice">
+    Выберите продукт и нажмите «Найти блюда» — или доверьтесь случаю 🎲
+</div>
+{% endif %}
+{% endblock %}
