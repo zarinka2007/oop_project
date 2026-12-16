@@ -39,4 +39,4 @@ FastAPI · SQLAlchemy + SQLite · Jinja2 + Bootstrap 5 · requests · pandas · 
 
 ---
 
-Учебный проект. С наступающим Новым годом! 🎄
+С наступающим Новым годом!
