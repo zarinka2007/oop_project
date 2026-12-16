@@ -35,7 +35,7 @@ python main.py
 - Если менялись CSV-файлы — удалите `recipes.db` и запустите снова, база пересоздастся.
 
 ## Технологии
-FastAPI · SQLAlchemy + SQLite · Jinja2 + Bootstrap 5 · requests · pandas · numpy
+FastAPI , SQLAlchemy + SQLite , Jinja2 + Bootstrap 5 , requests , pandas , numpy
 
 ---
 
